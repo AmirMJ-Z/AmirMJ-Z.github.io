@@ -80,15 +80,24 @@
       backdrop-filter: blur(12px);
     }
     .header-inner {
-      min-height: 62px; display: flex; align-items: center;
+      min-height: 60px; display: flex; align-items: center;
       justify-content: space-between; gap: 20px;
     }
     .brand { color: var(--fg); font-weight: 700; font-size: 1rem; white-space: nowrap; }
     .brand:hover { color: var(--accent); }
     .brand span { color: var(--accent); }
+    .nav-group { display: flex; align-items: center; gap: 20px; }
     nav { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 25px; font-size: .82rem; }
     nav a { color: var(--fg); transition: color .18s ease; }
     nav a:hover, nav a[aria-current="page"] { color: var(--accent); }
+
+    .header-orb {
+      display: block;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex: none;
+    }
 
     .cursor {
       display: inline-block; width: .58em; height: 1.05em;
@@ -104,7 +113,7 @@
       align-items: center; gap: clamp(24px, 4vw, 58px);
       padding: 72px 0 68px; border-bottom: 1px dashed var(--line);
     }
-    .intro-copy { max-width: 690px; position: relative; z-index: 1; }
+    .intro-copy { max-width: 690px; position: relative; z-index: 2; }
     .eyebrow { color: var(--blue); text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; margin: 0 0 22px; }
     h1 { color: var(--fg); font-size: clamp(2.35rem, 5vw, 4.1rem); line-height: 1.18; letter-spacing: -.055em; font-weight: 500; margin: 0 0 18px; }
     h1 .accent { color: var(--accent); }
@@ -131,19 +140,67 @@
     }
     .button .icon.github { fill: currentColor; stroke: none; }
 
-    /* Animated 3D neural sphere */
-    .visual { position: absolute; inset: 0 -14% 0 51%; min-height: 390px; display: grid; place-items: center end; isolation: isolate; overflow: visible; pointer-events: none; z-index: 0; }
+    .name-dot {
+      display: inline-block;
+      color: var(--dim);
+      opacity: .55;
+      transform: translateY(-0.04em);
+      transition: opacity .25s ease;
+    }
+    .name-dot.pulse {
+      color: var(--accent);
+      opacity: .9;
+    }
+    .name-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity .28s ease, transform .28s ease, color .28s ease;
+    }
+    .name-char.settled {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .decode-glyph {
+      color: var(--dim);
+      opacity: .75;
+      font-weight: 400;
+    }
+    .decode-wave {
+      color: var(--accent);
+      opacity: .98;
+      font-weight: 500;
+    }
+    .decode-locked {
+      transition: color .25s ease;
+    }
+
+    /* Animated 3D torus */
+    .visual { position: absolute; inset: 0 -14% 0 51%; min-height: 390px; display: grid; place-items: center end; isolation: isolate; overflow: visible; pointer-events: auto; z-index: 1; cursor: grab; }
+    .visual:active { cursor: grabbing; }
     .visual::before {
       content: ""; position: absolute; width: min(78%, 330px); aspect-ratio: 1;
       border-radius: 50%; background: radial-gradient(circle, rgba(254,128,25,.12), rgba(254,128,25,0) 68%);
       filter: blur(12px); z-index: -1;
     }
-    #neural-sphere { width: min(100%, 680px); height: auto; aspect-ratio: 1; overflow: visible; }
+    #neural-sphere { width: min(100%, 680px); height: auto; aspect-ratio: 1; overflow: visible; pointer-events: none; }
 
     /* Sections */
-    section { padding-top: 62px; }
+    section { padding-top: 56px; }
     .section-heading { display: flex; align-items: center; gap: 16px; margin-bottom: 7px; min-height: 0; }
-    h2 { color: var(--accent); font-size: clamp(1.25rem, 2.2vw, 1.65rem); font-weight: 500; letter-spacing: -.035em; margin: 0; }
+    h2 {
+      color: var(--accent);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      margin: 0;
+      transform: translateY(0);
+      transition: transform .42s cubic-bezier(.22, 1, .36, 1), opacity .42s ease;
+    }
+    h2.entering {
+      transform: translateY(6px);
+    }
     h2 small { color: var(--dim); font-weight: 400; font-size: .72rem; margin-left: 8px; }
     .lead { color: var(--muted); font-size: .91rem; margin: 0 0 23px; max-width: 75ch; }
     h3 { font-size: .96rem; font-weight: 500; margin: 0; color: var(--fg); line-height: 1.6; }
@@ -160,6 +217,7 @@
       display: block; width: 30px; height: 30px; flex: 0 0 30px;
       object-fit: contain; opacity: .86; transition: opacity .18s ease;
     }
+
     .item { padding: 21px 0; border-top: 1px dashed var(--line); }
     .item:first-of-type { border-top: 0; }
     .item .date { color: var(--dim); font-size: .72rem; margin-top: 4px; }
@@ -178,11 +236,28 @@
     dl.skills dt { color: var(--accent); font-size: .78rem; }
     dl.skills dd { margin: 0; color: var(--muted); }
 
+    /* Wide edge-masked section transitions */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 48px 0 -8px;
+    }
+    .section-divider canvas {
+      display: block;
+      width: 620px;
+      height: 22px;
+      max-width: 92vw;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 14%, #000 32%, #000 68%, rgba(0,0,0,.35) 86%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 14%, #000 32%, #000 68%, rgba(0,0,0,.35) 86%, transparent 100%);
+    }
+
     ul.contact { list-style: none; padding: 0; margin: 0; }
     ul.contact li { margin: 7px 0; display: flex; align-items: center; gap: 10px; }
     ul.contact span { display: inline-block; width: 110px; color: var(--dim); font-size: .78rem; }
     ul.contact .icon { width: 16px; height: 16px; flex: none; color: var(--muted); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     ul.contact .icon.github { fill: currentColor; stroke: none; }
+
     footer {
       margin-top: 72px; padding: 22px 0 32px; border-top: 1px solid var(--line);
       color: var(--dim); font-size: .72rem; display: flex;
@@ -196,13 +271,16 @@
     }
 
     @media (max-width: 760px) {
+      .header-orb { display: none; }
       .wrap { width: min(100% - 36px, var(--content)); }
       .header-inner { align-items: flex-start; flex-direction: column; padding: 13px 0; gap: 10px; }
       nav { gap: 5px 17px; font-size: .76rem; }
       .intro { min-height: 0; grid-template-columns: 1fr; gap: 10px; padding: 55px 0 45px; }
       .visual { position: relative; inset: auto; grid-column: 1; min-height: 290px; width: 100%; margin: 0; }
       #neural-sphere { width: min(90vw, 390px); }
-      section { padding-top: 48px; }
+      section { padding-top: 44px; }
+      .section-divider { margin: 40px 0 -4px; }
+      .section-divider canvas { width: 400px; height: 20px; }
     }
     @media (max-width: 480px) {
       body { font-size: 15px; }
@@ -215,6 +293,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .cursor { animation: none; }
+      .name-char { opacity: 1 !important; transform: none !important; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
   </style>
@@ -224,13 +303,16 @@
   <header class="site">
     <div class="wrap header-inner">
       <a class="brand" href="#top">amirreza<span> &gt;</span><i class="cursor" aria-hidden="true"></i></a>
-      <nav aria-label="Main navigation">
-        <a href="#projects">projects</a>
-        <a href="#experience">experience</a>
-        <a href="#research">research</a>
-        <a href="#about">education</a>
-        <a href="#contact">contact</a>
-      </nav>
+      <div class="nav-group">
+        <nav aria-label="Main navigation">
+          <a href="#projects">projects</a>
+          <a href="#experience">experience</a>
+          <a href="#research">research</a>
+          <a href="#about">education</a>
+          <a href="#contact">contact</a>
+        </nav>
+        <canvas class="header-orb" id="header-orb" width="34" height="34" aria-hidden="true"></canvas>
+      </div>
     </div>
   </header>
 
@@ -238,7 +320,7 @@
     <div class="intro">
       <div class="intro-copy">
         <p class="eyebrow">Software engineering · systems · applied research</p>
-        <h1>Amirreza <span class="accent">Mirjalily</span></h1>
+        <h1 id="hero-name" title="Click to replay">Amirreza<br><span class="accent">Mirjalily</span></h1>
         <p class="role">Software engineer and Electrical Engineering student at Sharif University of Technology.</p>
         <p class="typed" aria-hidden="true"><b>$</b><span id="typed">git push origin main</span><i class="cursor" id="typed-cursor"></i></p>
         <p class="about">I like understanding how things work <strong>beneath their abstractions</strong>. My projects range from network protocols and databases to biomedical signals and AI-powered tools, and my day job is backend work on enterprise ERP software.</p>
@@ -262,7 +344,7 @@
           </a>
         </div>
       </div>
-      <div class="visual" aria-label="Animated ASCII donut">
+      <div class="visual" id="donut-region" aria-label="Animated ASCII donut">
         <canvas id="neural-sphere" role="img" aria-label="A rotating three-dimensional ASCII torus rendered with terminal characters"></canvas>
       </div>
     </div>
@@ -324,9 +406,12 @@
       <p class="more">Also: programming a MIPS32 microcontroller in assembly and C.</p>
     </section>
 
+    <div class="section-divider" aria-hidden="true">
+      <canvas data-dots-pattern="divider-soliton" width="620" height="22"></canvas>
+    </div>
+
     <section id="experience">
       <div class="section-heading"><h2>Experience</h2></div>
-
 
       <article class="item">
         <h3 class="org-title"><a href="https://www.systemgroup.net/" target="_blank" rel="noopener noreferrer" aria-label="System Group website"><img class="org-logo" src="system-group.png" alt="System Group logo"></a><span>System Software Engineer, System Group</span></h3>
@@ -366,6 +451,10 @@
       </article>
     </section>
 
+    <div class="section-divider" aria-hidden="true">
+      <canvas data-dots-pattern="divider-harmonic" width="620" height="22"></canvas>
+    </div>
+
     <section id="research">
       <div class="section-heading"><h2>Research</h2></div>
 
@@ -384,6 +473,10 @@
       </article>
     </section>
 
+    <div class="section-divider" aria-hidden="true">
+      <canvas data-dots-pattern="divider-telemetry" width="620" height="22"></canvas>
+    </div>
+
     <section id="about">
       <div class="section-heading"><h2>Education</h2></div>
 
@@ -393,13 +486,17 @@
         <p>Coursework includes Machine Learning, Data Structures &amp; Algorithms, Parallel Architectures &amp; Programming, Graph Signal Processing, OOP, Computer Networks, Computer Architecture, Microprocessor Systems, and Logic Design.</p>
       </article>
 
-      <div class="section-heading"><h2>Skills</h2></div>
+      <div class="section-heading" style="margin-top: 32px;"><h2>Skills</h2></div>
       <dl class="skills">
         <div><dt>ai / ml</dt><dd>RAG, retrieval &amp; reranking, embeddings, hybrid search, Docling, Qdrant, signal processing, convex optimization, PyTorch, TensorFlow, scikit-learn</dd></div>
         <div><dt>software</dt><dd>Python, Rust, C#/.NET, Java, C/C++, FastAPI, REST APIs, microservices, TCP/IP, socket programming, multithreading, Linux</dd></div>
         <div><dt>data &amp; tools</dt><dd>SQL Server, Redis, Docker, CI/CD, Git, React, TypeScript, NumPy, Pandas, MATLAB, LaTeX</dd></div>
       </dl>
     </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <canvas data-dots-pattern="divider-soliton" width="620" height="22"></canvas>
+    </div>
 
     <section id="contact">
       <div class="section-heading"><h2>Contact</h2></div>
@@ -424,16 +521,612 @@
   <script>
     (function () {
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var headerPulse = 0;
 
+      function triggerHeaderPulse() {
+        if (reduce) return;
+        headerPulse = 1;
+      }
 
-      /* ---------- rotating ASCII torus (classic terminal donut) ---------- */
+      /* =========================================================================
+       * CIRCULAR HEADER DOT MATRIX — Radial Dot Ring + Section Transition Wave
+       * ========================================================================= */
+      var orbCanvas = document.getElementById('header-orb');
+      var orbCtx = orbCanvas ? orbCanvas.getContext('2d') : null;
+      var orbPoints = [];
+
+      if (orbCanvas && orbCtx) {
+        var orbSize = 34;
+        var orbDpr = Math.min(window.devicePixelRatio || 1, 2);
+        orbCanvas.width = Math.round(orbSize * orbDpr);
+        orbCanvas.height = Math.round(orbSize * orbDpr);
+        orbCtx.setTransform(orbDpr, 0, 0, orbDpr, 0, 0);
+
+        var center = orbSize * 0.5;
+        var rings = [
+          { r: 4.5, count: 1,  baseRadius: 1.55 },
+          { r: 9.5, count: 8,  baseRadius: 1.25 },
+          { r: 14.5, count: 14, baseRadius: 1.05 }
+        ];
+
+        rings.forEach(function (ring, ringIdx) {
+          for (var i = 0; i < ring.count; i++) {
+            var angle = (i / ring.count) * Math.PI * 2;
+            orbPoints.push({
+              ringIdx: ringIdx,
+              dist: ring.r,
+              angle: angle,
+              baseRadius: ring.baseRadius
+            });
+          }
+        });
+      }
+
+      function renderHeaderOrb(t) {
+        if (!orbCtx || !orbCanvas) return;
+        var size = 34;
+        var cx = size * 0.5;
+        var cy = size * 0.5;
+        orbCtx.clearRect(0, 0, size, size);
+
+        var pulse = Math.pow(Math.max(0, Math.min(1, headerPulse)), 0.72);
+        var ringWave = (1 - pulse) * 16;
+
+        for (var i = 0; i < orbPoints.length; i++) {
+          var pt = orbPoints[i];
+          var rotAngle = pt.angle + t * (pt.ringIdx === 1 ? 0.55 : -0.35);
+          var px = cx + Math.cos(rotAngle) * pt.dist;
+          var py = cy + Math.sin(rotAngle) * pt.dist;
+
+          var sweep = 0.5 + 0.5 * Math.cos(rotAngle - t * 2.4 + pt.ringIdx);
+          var shock = pulse > 0.01 ? Math.exp(-Math.pow((pt.dist - ringWave) / 3.2, 2)) * pulse : 0;
+
+          var radius = pt.baseRadius * (0.78 + 0.25 * sweep + shock * 0.55);
+          var rCol = Math.round(146 + (254 - 146) * Math.min(1, sweep * 0.45 + shock * 0.95));
+          var gCol = Math.round(131 + (128 - 131) * Math.min(1, sweep * 0.45 + shock * 0.75) + shock * 55);
+          var bCol = Math.round(116 + (25 - 116) * Math.min(1, sweep * 0.45 + shock * 0.9));
+          var alpha = Math.min(1, 0.42 + sweep * 0.36 + shock * 0.35);
+
+          orbCtx.beginPath();
+          orbCtx.arc(px, py, radius, 0, Math.PI * 2);
+          orbCtx.fillStyle = 'rgba(' + rCol + ',' + gCol + ',' + bCol + ',' + alpha.toFixed(3) + ')';
+          orbCtx.fill();
+        }
+      }
+
+      /* =========================================================================
+       * HERO NAME — Clean Dot-to-Character Sweep
+       * ========================================================================= */
+      var DOT_STAGES = ['·', '∙', '•'];
+
+      function initHeroNameSweep(el) {
+        if (!el) return;
+        var lines = [
+          { text: 'Amirreza', accent: false },
+          { text: 'Mirjalily', accent: true }
+        ];
+
+        function buildMarkup(settled) {
+          el.innerHTML = '';
+          var frag = document.createDocumentFragment();
+          var idx = 0;
+
+          lines.forEach(function (lineObj, lineIdx) {
+            if (lineIdx > 0) {
+              frag.appendChild(document.createElement('br'));
+            }
+            var lineSpan = document.createElement('span');
+            lineSpan.style.display = 'inline-block';
+
+            for (var i = 0; i < lineObj.text.length; i++) {
+              var ch = lineObj.text[i];
+              var wrap = document.createElement('span');
+              wrap.style.position = 'relative';
+              wrap.style.display = 'inline-block';
+
+              var dotSpan = document.createElement('span');
+              dotSpan.className = 'name-dot';
+              dotSpan.textContent = DOT_STAGES[idx % DOT_STAGES.length];
+              dotSpan.style.position = 'absolute';
+              dotSpan.style.left = '50%';
+              dotSpan.style.top = '50%';
+              dotSpan.style.transform = 'translate(-50%, -52%)';
+              dotSpan.style.opacity = settled ? '0' : '0.6';
+
+              var charSpan = document.createElement('span');
+              charSpan.className = 'name-char' + (lineObj.accent ? ' accent' : '') + (settled ? ' settled' : '');
+              charSpan.textContent = ch;
+              charSpan.dataset.order = String(idx);
+
+              wrap.appendChild(dotSpan);
+              wrap.appendChild(charSpan);
+              lineSpan.appendChild(wrap);
+              idx++;
+            }
+
+            frag.appendChild(lineSpan);
+          });
+          el.appendChild(frag);
+        }
+
+        function playSweep() {
+          if (reduce) {
+            buildMarkup(true);
+            return;
+          }
+          buildMarkup(false);
+          var chars = Array.prototype.slice.call(el.querySelectorAll('.name-char'));
+          var dots = Array.prototype.slice.call(el.querySelectorAll('.name-dot'));
+
+          chars.forEach(function (chEl, i) {
+            var delay = 90 + i * 42;
+            setTimeout(function () {
+              if (dots[i]) {
+                dots[i].classList.add('pulse');
+              }
+            }, Math.max(0, delay - 55));
+
+            setTimeout(function () {
+              chEl.classList.add('settled');
+              if (dots[i]) {
+                dots[i].style.opacity = '0';
+              }
+            }, delay);
+          });
+        }
+
+        playSweep();
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', playSweep);
+      }
+
+      /* =========================================================================
+       * SECTION HEADINGS — Entry Transition & Scramble Decode
+       * ========================================================================= */
+      var MATRIX_GLYPHS = '⣀⣤⣶⣿·:+*#%=/\\~^01';
+
+      function prepareDecodeElement(el) {
+        if (el.dataset.decodePrepared) return JSON.parse(el.dataset.decodeTokens);
+        var tokens = [];
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+        var textNodes = [];
+        var n;
+        while ((n = walker.nextNode())) {
+          if (n.nodeValue && n.nodeValue.length > 0) {
+            textNodes.push(n);
+          }
+        }
+        textNodes.forEach(function (node) {
+          var parentAccent = !!(node.parentElement && node.parentElement.classList && node.parentElement.classList.contains('accent'));
+          var raw = node.nodeValue;
+          for (var i = 0; i < raw.length; i++) {
+            tokens.push({
+              char: raw[i],
+              isSpace: /\s/.test(raw[i]),
+              accent: parentAccent
+            });
+          }
+        });
+        el.dataset.decodePrepared = '1';
+        el.dataset.decodeTokens = JSON.stringify(tokens);
+        return tokens;
+      }
+
+      function renderDecodedTokens(el, tokens, progress, tick) {
+        var frag = document.createDocumentFragment();
+        var len = tokens.length;
+
+        for (var i = 0; i < len; i++) {
+          var tok = tokens[i];
+          if (tok.isSpace) {
+            frag.appendChild(document.createTextNode(tok.char));
+            continue;
+          }
+
+          var charStart = (i / Math.max(1, len)) * 0.5;
+          var charSpan = 0.45;
+          var localP = (progress - charStart) / charSpan;
+
+          var span = document.createElement('span');
+          if (localP >= 1) {
+            span.textContent = tok.char;
+            span.className = 'decode-locked' + (tok.accent ? ' accent' : '');
+          } else {
+            var glyphIdx = Math.abs(Math.floor(tick * 1.45 + i * 7 + localP * 19)) % MATRIX_GLYPHS.length;
+            span.textContent = MATRIX_GLYPHS[glyphIdx];
+            span.className = localP > 0.35 ? 'decode-wave' : 'decode-glyph';
+          }
+          frag.appendChild(span);
+        }
+
+        el.innerHTML = '';
+        el.appendChild(frag);
+      }
+
+      function runScrambleDecode(el, durationMs) {
+        var tokens = prepareDecodeElement(el);
+        if (reduce) {
+          renderDecodedTokens(el, tokens, 1, 0);
+          return;
+        }
+
+        triggerHeaderPulse();
+
+        if (el._decodeRaf) {
+          cancelAnimationFrame(el._decodeRaf);
+        }
+
+        el.classList.add('entering');
+        requestAnimationFrame(function () {
+          el.classList.remove('entering');
+        });
+
+        var t0 = performance.now();
+        function frame(tNow) {
+          var elapsed = tNow - t0;
+          var rawP = Math.min(1, elapsed / durationMs);
+          var easedP = 1 - Math.pow(1 - rawP, 2.2);
+          var tick = elapsed * 0.024;
+          renderDecodedTokens(el, tokens, easedP, tick);
+
+          if (rawP < 1) {
+            el._decodeRaf = requestAnimationFrame(frame);
+          } else {
+            el._decodeRaf = null;
+            renderDecodedTokens(el, tokens, 1, 0);
+          }
+        }
+        el._decodeRaf = requestAnimationFrame(frame);
+      }
+
+      var heroEl = document.getElementById('hero-name');
+      var allHeadings = Array.prototype.slice.call(document.querySelectorAll('section h2'));
+
+      initHeroNameSweep(heroEl);
+
+      allHeadings.forEach(function (h2) {
+        prepareDecodeElement(h2);
+        if (reduce) {
+          renderDecodedTokens(h2, JSON.parse(h2.dataset.decodeTokens), 1, 0);
+        }
+      });
+
+      var projectsH2 = document.querySelector('#projects h2');
+      if (projectsH2 && !reduce) {
+        projectsH2.dataset.decodedOnce = '1';
+        setTimeout(function () {
+          runScrambleDecode(projectsH2, 740);
+        }, 120);
+      }
+
+      if (!reduce && 'IntersectionObserver' in window) {
+        var headingObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var h2 = entry.target;
+            if (!h2.dataset.decodedOnce) {
+              h2.dataset.decodedOnce = '1';
+              runScrambleDecode(h2, 720);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: '0px 0px 0px 0px' });
+
+        allHeadings.forEach(function (h2) {
+          headingObserver.observe(h2);
+        });
+      }
+
+      document.querySelectorAll('nav a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var targetId = link.getAttribute('href').slice(1);
+          var sec = document.getElementById(targetId);
+          if (!sec) return;
+          sec.querySelectorAll('h2').forEach(function (h2, i) {
+            h2.dataset.decodedOnce = '1';
+            setTimeout(function () {
+              runScrambleDecode(h2, 720);
+            }, 160 + i * 120);
+          });
+        });
+      });
+
+      allHeadings.forEach(function (h2) {
+        h2.style.cursor = 'pointer';
+        h2.addEventListener('click', function () {
+          runScrambleDecode(h2, 680);
+        });
+      });
+
+      /* =========================================================================
+       * SECTION DIVIDERS — Edge-Masked Dot Patterns
+       * ========================================================================= */
+      var PALETTE = {
+        inactive: [72, 66, 62],
+        dim:      [118, 106, 95],
+        mid:      [189, 174, 147],
+        bright:   [235, 219, 178],
+        orange:   [254, 128, 25],
+        yellow:   [250, 189, 47]
+      };
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+      function smoothstep(e0, e1, x) {
+        var t = clamp01((x - e0) / (e1 - e0));
+        return t * t * (3 - 2 * t);
+      }
+      function gaussian(d, sigma) {
+        var z = d / sigma;
+        return Math.exp(-0.5 * z * z);
+      }
+      function mixRgb(c1, c2, t) {
+        t = clamp01(t);
+        return 'rgb(' +
+          Math.round(lerp(c1[0], c2[0], t)) + ',' +
+          Math.round(lerp(c1[1], c2[1], t)) + ',' +
+          Math.round(lerp(c1[2], c2[2], t)) + ')';
+      }
+
+      var PATTERNS = {
+        'divider-soliton': {
+          cols: 77, rows: 3, shape: 'circle', dotScale: 0.34, edgeFade: true,
+          eval: function (c, r, cols, rows, t) {
+            var midR = (rows - 1) * 0.5;
+            var u = c / (cols - 1);
+
+            var p1 = ((t * 0.34) % 1.45) - 0.225;
+            var p2 = 1.225 - ((t * 0.34 + 0.18) % 1.45);
+
+            var d1 = u - p1;
+            var w1 = d1 > 0 ? gaussian(d1, 0.028) : gaussian(d1, 0.082);
+
+            var d2 = p2 - u;
+            var w2 = d2 > 0 ? gaussian(d2, 0.028) : gaussian(d2, 0.082);
+
+            var rowTarget1 = midR + Math.sin(u * Math.PI * 2 - t * 2.2) * 0.72;
+            var rowTarget2 = midR - Math.sin(u * Math.PI * 2 - t * 2.2) * 0.72;
+
+            var sig1 = w1 * gaussian(r - rowTarget1, 0.68);
+            var sig2 = w2 * gaussian(r - rowTarget2, 0.68);
+            var overlap = sig1 * sig2 * 3.4;
+            var ambient = 0.14 + 0.10 * Math.sin(u * Math.PI * 6 - t * 2.5) * gaussian(r - midR, 1.1);
+
+            return {
+              energy: clamp01(ambient + sig1 * 0.85 + sig2 * 0.85 + overlap),
+              accent: clamp01(sig1 * 0.95 + sig2 * 0.95 + overlap * 1.4),
+              hot: clamp01(overlap * 1.5 + Math.max(0, sig1 + sig2 - 1.55) * 2.0)
+            };
+          }
+        },
+
+        'divider-harmonic': {
+          cols: 77, rows: 3, shape: 'diamond', dotScale: 0.37, edgeFade: true,
+          eval: function (c, r, cols, rows, t) {
+            var midC = (cols - 1) * 0.5;
+            var midR = (rows - 1) * 0.5;
+            var distFromCenter = Math.abs(c - midC) / midC;
+
+            var phase = distFromCenter * 11.5 - t * 3.1;
+            var carrier = 0.5 + 0.5 * Math.cos(phase);
+            var harmonic = 0.5 + 0.5 * Math.cos(distFromCenter * 22.0 + t * 1.9);
+            var envelope = Math.pow(carrier, 2.2) * (0.65 + 0.35 * harmonic);
+
+            var rowWeight = gaussian(r - midR, 0.88 - 0.25 * envelope);
+            var val = envelope * rowWeight;
+            var core = gaussian(c - midC, 1.8) * gaussian(r - midR, 0.75) * (0.7 + 0.3 * Math.sin(t * 3.5));
+
+            return {
+              energy: clamp01(0.12 + val * 0.88 + core * 0.6),
+              accent: clamp01(smoothstep(0.45, 0.92, val) + core * 0.85),
+              hot: clamp01(smoothstep(0.82, 1.0, val) + core * 0.5)
+            };
+          }
+        },
+
+        'divider-telemetry': {
+          cols: 77, rows: 3, shape: 'circle', dotScale: 0.34, edgeFade: true,
+          eval: function (c, r, cols, rows, t) {
+            var u = c / (cols - 1);
+            var lanes = [
+              { dir: 1,  speed: 0.42, offset: 0.0,  sigmaTail: 0.09 },
+              { dir: 1,  speed: 0.68, offset: 0.45, sigmaTail: 0.06 },
+              { dir: -1, speed: 0.42, offset: 0.22, sigmaTail: 0.09 }
+            ];
+            var lane = lanes[r];
+            var head = lane.dir > 0
+              ? ((t * lane.speed + lane.offset) % 1.4) - 0.2
+              : 1.2 - ((t * lane.speed + lane.offset) % 1.4);
+
+            var delta = (u - head) * lane.dir;
+            var tail = delta > 0 ? gaussian(delta, 0.022) : gaussian(delta, lane.sigmaTail);
+
+            return {
+              energy: clamp01(0.11 + tail * 0.9),
+              accent: clamp01(tail * (r === 1 ? 1.15 : 0.85)),
+              hot: clamp01(gaussian(delta, 0.018) * (r === 1 ? 1.0 : 0.55))
+            };
+          }
+        }
+      };
+
+      function drawShape(ctx, shape, cx, cy, radius) {
+        ctx.beginPath();
+        if (shape === 'square') {
+          var s = radius * 1.72;
+          ctx.rect(cx - s / 2, cy - s / 2, s, s);
+        } else if (shape === 'diamond') {
+          var d = radius * 1.28;
+          ctx.moveTo(cx, cy - d);
+          ctx.lineTo(cx + d, cy);
+          ctx.lineTo(cx, cy + d);
+          ctx.lineTo(cx - d, cy);
+          ctx.closePath();
+        } else {
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        }
+        ctx.fill();
+      }
+
+      var canvases = Array.prototype.slice.call(document.querySelectorAll('canvas[data-dots-pattern]'));
+      var instances = [];
+
+      canvases.forEach(function (canvas) {
+        var name = canvas.getAttribute('data-dots-pattern');
+        var spec = PATTERNS[name];
+        if (!spec) return;
+
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var logicalW = parseInt(canvas.getAttribute('width'), 10) || canvas.clientWidth || 620;
+        var logicalH = parseInt(canvas.getAttribute('height'), 10) || canvas.clientHeight || 22;
+
+        canvas.width = Math.round(logicalW * dpr);
+        canvas.height = Math.round(logicalH * dpr);
+
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        instances.push({
+          canvas: canvas,
+          ctx: ctx,
+          spec: spec,
+          w: logicalW,
+          h: logicalH,
+          visible: true,
+          offset: instances.length * 1.7
+        });
+      });
+
+      function renderDotInstance(inst, timeSec) {
+        var ctx = inst.ctx;
+        var spec = inst.spec;
+        var cols = spec.cols;
+        var rows = spec.rows;
+        var cellW = inst.w / cols;
+        var cellH = inst.h / rows;
+        var baseR = Math.min(cellW, cellH) * (spec.dotScale || 0.35);
+
+        ctx.clearRect(0, 0, inst.w, inst.h);
+
+        for (var r = 0; r < rows; r++) {
+          var cy = (r + 0.5) * cellH;
+          for (var c = 0; c < cols; c++) {
+            var cx = (c + 0.5) * cellW;
+            var state = spec.eval(c, r, cols, rows, timeSec + inst.offset);
+
+            var edgeAtten = 1;
+            if (spec.edgeFade && cols > 8) {
+              var edgeDist = Math.min(c, cols - 1 - c) / (cols * 0.24);
+              edgeAtten = smoothstep(0, 1, edgeDist);
+            }
+
+            var energy = clamp01((state.energy || 0) * (0.3 + 0.7 * edgeAtten));
+            var accent = clamp01((state.accent || 0) * edgeAtten);
+            var hot    = clamp01((state.hot || 0) * edgeAtten);
+
+            var baseCol;
+            if (energy < 0.38) {
+              baseCol = mixRgb(PALETTE.inactive, PALETTE.dim, energy / 0.38);
+            } else if (energy < 0.75) {
+              baseCol = mixRgb(PALETTE.dim, PALETTE.mid, (energy - 0.38) / 0.37);
+            } else {
+              baseCol = mixRgb(PALETTE.mid, PALETTE.bright, (energy - 0.75) / 0.25);
+            }
+
+            if (accent > 0.01) {
+              var bArr = baseCol.match(/\d+/g).map(Number);
+              var aCol = hot > 0.01
+                ? [
+                    lerp(PALETTE.orange[0], PALETTE.yellow[0], hot),
+                    lerp(PALETTE.orange[1], PALETTE.yellow[1], hot),
+                    lerp(PALETTE.orange[2], PALETTE.yellow[2], hot)
+                  ]
+                : PALETTE.orange;
+              ctx.fillStyle = mixRgb(bArr, aCol, accent);
+            } else {
+              ctx.fillStyle = baseCol;
+            }
+
+            var radius = baseR * (0.72 + 0.36 * Math.max(energy, accent));
+            drawShape(ctx, spec.shape, cx, cy, radius);
+          }
+        }
+      }
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            for (var i = 0; i < instances.length; i++) {
+              if (instances[i].canvas === entry.target) {
+                instances[i].visible = entry.isIntersecting;
+              }
+            }
+          });
+        }, { rootMargin: '100px' });
+
+        instances.forEach(function (inst) { io.observe(inst.canvas); });
+      }
+
+      instances.forEach(function (inst) { renderDotInstance(inst, 1.8); });
+      renderHeaderOrb(1.8);
+
+      if (!reduce) {
+        var startTime = performance.now();
+        var lastFrameTime = startTime;
+        function animateDots(now) {
+          var dt = Math.min(0.05, (now - lastFrameTime) * 0.001);
+          lastFrameTime = now;
+          if (!document.hidden) {
+            if (headerPulse > 0) {
+              headerPulse = Math.max(0, headerPulse - dt * 1.15);
+            }
+            var t = (now - startTime) * 0.001;
+            renderHeaderOrb(t);
+            for (var i = 0; i < instances.length; i++) {
+              if (instances[i].visible) {
+                renderDotInstance(instances[i], t);
+              }
+            }
+          }
+          requestAnimationFrame(animateDots);
+        }
+        requestAnimationFrame(animateDots);
+      }
+
+      /* ---------- rotating ASCII torus with smooth cursor steering ---------- */
+      var donutRegion = document.getElementById('donut-region');
       var canvas = document.getElementById('neural-sphere');
       var ctx = canvas.getContext('2d');
       var reduced = reduce;
       var angleA = 0, angleB = 0;
+      var hoverActive = false;
+      var pointerNormX = 0, pointerNormY = 0;
+      var steerVelA = 0, steerVelB = 0;
       var width = 0, height = 0, dpr = 1;
       var cellW = 8, cellH = 12;
       var cols = 0, rows = 0;
+
+      function updatePointerNorm(e) {
+        var rect = donutRegion.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        pointerNormX = Math.max(-1.25, Math.min(1.25, nx));
+        pointerNormY = Math.max(-1.25, Math.min(1.25, ny));
+      }
+
+      if (donutRegion && !reduced) {
+        donutRegion.addEventListener('pointerenter', function (e) {
+          hoverActive = true;
+          updatePointerNorm(e);
+        });
+        donutRegion.addEventListener('pointermove', function (e) {
+          hoverActive = true;
+          updatePointerNorm(e);
+        });
+        donutRegion.addEventListener('pointerleave', function () {
+          hoverActive = false;
+        });
+      }
 
       function resizeDonut() {
         var rect = canvas.getBoundingClientRect();
@@ -457,8 +1150,6 @@
         var cosB = Math.cos(angleB), sinB = Math.sin(angleB);
         var chars = '.,-~:;=!*#$@';
 
-        // Classic torus geometry. Compute scale in pixels, then convert to
-        // character cells independently so the donut stays circular, not stretched.
         var R1 = 1, R2 = 2, K2 = 5;
         var K1px = Math.min(width, height) * 0.39;
         var K1x = K1px / cellW;
@@ -471,10 +1162,8 @@
             var circleX = R2 + R1 * ct;
             var circleY = R1 * st;
 
-            var x = circleX * (cosB * cp + sinA * sinB * sp)
-                    - circleY * cosA * sinB;
-            var y = circleX * (sinB * cp - sinA * cosB * sp)
-                    + circleY * cosA * cosB;
+            var x = circleX * (cosB * cp + sinA * sinB * sp) - circleY * cosA * sinB;
+            var y = circleX * (sinB * cp - sinA * cosB * sp) + circleY * cosA * cosB;
             var z = K2 + cosA * circleX * sp + circleY * sinA;
             var invZ = 1 / z;
 
@@ -482,10 +1171,7 @@
             var yp = Math.floor(rows / 2 - K1y * invZ * y);
             if (xp < 0 || xp >= cols || yp < 0 || yp >= rows) continue;
 
-            var luminance = cp * ct * sinB
-                          - cosA * ct * sp
-                          - sinA * st
-                          + cosB * (cosA * st - ct * sinA * sp);
+            var luminance = cp * ct * sinB - cosA * ct * sp - sinA * st + cosB * (cosA * st - ct * sinA * sp);
             if (luminance <= 0) continue;
 
             var index = xp + yp * cols;
@@ -502,9 +1188,7 @@
         ctx.font = cellH + 'px "Fira Code", ui-monospace, monospace';
         ctx.textBaseline = 'top';
         ctx.textAlign = 'left';
-        ctx.fillStyle = '#bdae93';
 
-        // Draw the character field, then pick out a few bright surface points in Gruvbox orange.
         for (var row = 0; row < rows; row++) {
           var line = output.slice(row * cols, (row + 1) * cols).join('');
           ctx.fillStyle = '#bdae93';
@@ -518,18 +1202,26 @@
             ctx.fillText(output[pixel], px, py);
           }
         }
-
-        // Rotation angles are advanced by the frame-time-based animation loop.
       }
 
-      var donutFrame = 0;
       function animateDonut() {
         if (!document.hidden) {
-          angleA += 0.030;
-          angleB += 0.0155;
+          if (hoverActive) {
+            var desiredVelA = pointerNormY * 0.055;
+            var desiredVelB = pointerNormX * 0.065;
+            steerVelA += (desiredVelA - steerVelA) * 0.14;
+            steerVelB += (desiredVelB - steerVelB) * 0.14;
+            angleA += steerVelA;
+            angleB += steerVelB;
+          } else {
+            steerVelA *= 0.88;
+            steerVelB *= 0.88;
+            angleA += 0.030 + steerVelA;
+            angleB += 0.0155 + steerVelB;
+          }
           drawDonut();
         }
-        if (!reduced) donutFrame = requestAnimationFrame(animateDonut);
+        if (!reduced) requestAnimationFrame(animateDonut);
       }
 
       resizeDonut();
@@ -543,28 +1235,36 @@
         'git push origin main',
         'cargo run --release',
         'python -m pytest',
-        'tail -f /var/log/syslog',
-        'sudo apt install curiosity'
+        'systemctl status sharifnet',
+        'redis-cli info memory'
       ];
-      var out = document.getElementById('typed');
-      var cur = document.getElementById('typed-cursor');
-      var p = 0, i = 0, deleting = false;
-      function step() {
-        var text = phrases[p];
-        cur.classList.add('solid');
-        if (!deleting) {
-          i++;
-          out.textContent = text.slice(0, i);
-          if (i === text.length) { deleting = true; cur.classList.remove('solid'); return setTimeout(step, 1900); }
-          return setTimeout(step, 45 + Math.random() * 55);
+      var typedEl = document.getElementById('typed');
+      var phraseIdx = 0, charIdx = phrases[0].length, deleting = true;
+
+      function tickTyped() {
+        var current = phrases[phraseIdx];
+        if (deleting) {
+          charIdx--;
+          typedEl.textContent = current.slice(0, charIdx);
+          if (charIdx <= 0) {
+            deleting = false;
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            setTimeout(tickTyped, 380);
+            return;
+          }
+          setTimeout(tickTyped, 32);
+        } else {
+          charIdx++;
+          typedEl.textContent = current.slice(0, charIdx);
+          if (charIdx >= current.length) {
+            deleting = true;
+            setTimeout(tickTyped, 2100);
+            return;
+          }
+          setTimeout(tickTyped, 58);
         }
-        i--;
-        out.textContent = text.slice(0, i);
-        if (i === 0) { deleting = false; p = (p + 1) % phrases.length; cur.classList.remove('solid'); return setTimeout(step, 450); }
-        setTimeout(step, 22);
       }
-      out.textContent = '';
-      setTimeout(step, 700);
+      setTimeout(tickTyped, 2200);
     })();
   </script>
 </body>
