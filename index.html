@@ -4,18 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#282828">
-  <meta name="description" content="Amirreza Mirjalily — software engineer working on networking, backend systems, signal processing and applied AI.">
+  <meta name="description" content="Amirreza Mirjalily \u2014 software engineer working on networking, backend systems, signal processing and applied AI.">
   <meta name="author" content="Amirreza Mirjalily">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Amirreza Mirjalily — Software Engineer">
+  <meta property="og:title" content="Amirreza Mirjalily \u2014 Software Engineer">
   <meta property="og:description" content="Network protocols, databases, backend systems, signal processing and applied AI.">
   <meta name="twitter:card" content="summary">
-  <title>Amirreza Mirjalily — Software Engineer</title>
+  <title>Amirreza Mirjalily \u2014 Software Engineer</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Noto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20x=%272%27%20y=%272%27%20width=%2760%27%20height=%2760%27%20rx=%2712%27%20fill=%27%23282828%27/%3E%3Cpath%20d=%27M15%2020%2031%2032%2015%2044M36%2044h13%27%20fill=%27none%27%20stroke=%27%23fe8019%27%20stroke-width=%274%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+  <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
   <meta name="color-scheme" content="dark">
 
   <script type="application/ld+json">
@@ -50,8 +51,8 @@
       --content: 1180px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; overflow-x: clip; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
       margin: 0;
       background: var(--bg);
@@ -59,7 +60,6 @@
       font: 400 16px/1.8 var(--serif);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      overflow-x: clip;
     }
     ::selection { background: var(--accent); color: var(--bg); }
     a { color: var(--accent); text-decoration: none; }
@@ -77,7 +77,6 @@
       position: sticky; top: 0; z-index: 20;
       background: rgba(60, 56, 54, .96);
       border-bottom: 1px solid var(--line);
-      -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
     }
     .header-inner {
@@ -104,7 +103,6 @@
       display: inline-block; width: .58em; height: 1.05em;
       background: var(--accent); vertical-align: -.16em; margin-left: 2px;
       animation: blink 1.1s steps(1) infinite;
-      will-change: opacity;
     }
     .cursor.solid { animation: none; }
     @keyframes blink { 50% { opacity: 0; } }
@@ -130,8 +128,7 @@
     .button {
       display: inline-flex; align-items: center; justify-content: center;
       min-height: 42px; padding: 9px 16px; border: 1px solid var(--line);
-      color: var(--fg); font-size: .76rem;
-      transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+      color: var(--fg); font-size: .76rem; transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
     }
     .button.primary { background: var(--accent); border-color: var(--accent); color: #282828; font-weight: 600; }
     .button:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 5px 16px rgba(0,0,0,.16); }
@@ -180,7 +177,7 @@
     }
 
     /* Animated 3D torus */
-    .visual { position: absolute; inset: 0 0 0 51%; min-height: 390px; display: grid; place-items: center end; isolation: isolate; overflow: visible; pointer-events: auto; z-index: 1; cursor: grab; contain: layout style; }
+    .visual { position: absolute; inset: 0 -14% 0 51%; min-height: 390px; display: grid; place-items: center end; isolation: isolate; overflow: visible; pointer-events: auto; z-index: 1; cursor: grab; }
     .visual:active { cursor: grabbing; }
     .visual::before {
       content: ""; position: absolute; width: min(78%, 330px); aspect-ratio: 1;
@@ -191,10 +188,6 @@
 
     /* Sections */
     section { padding-top: 56px; }
-    section:not(#projects) {
-      content-visibility: auto;
-      contain-intrinsic-size: 0 560px;
-    }
     .section-heading { display: flex; align-items: center; gap: 16px; margin-bottom: 7px; min-height: 0; }
     h2 {
       color: var(--accent);
@@ -249,8 +242,6 @@
       align-items: center;
       justify-content: center;
       margin: 48px 0 -8px;
-      content-visibility: auto;
-      contain-intrinsic-size: 0 22px;
     }
     .section-divider canvas {
       display: block;
@@ -271,8 +262,6 @@
       margin-top: 72px; padding: 22px 0 32px; border-top: 1px solid var(--line);
       color: var(--dim); font-size: .72rem; display: flex;
       justify-content: space-between; flex-wrap: wrap; gap: 8px;
-      content-visibility: auto;
-      contain-intrinsic-size: 0 80px;
     }
     footer a { color: var(--muted); }
     .footer-mark {
@@ -330,12 +319,12 @@
   <main id="top" class="wrap">
     <div class="intro">
       <div class="intro-copy">
-        <p class="eyebrow">Software engineering · systems · applied research</p>
+        <p class="eyebrow">Software engineering � systems � applied research</p>
         <h1 id="hero-name" title="Click to replay">Amirreza<br><span class="accent">Mirjalily</span></h1>
         <p class="role">Software engineer and Electrical Engineering student at Sharif University of Technology.</p>
         <p class="typed" aria-hidden="true"><b>$</b><span id="typed">git push origin main</span><i class="cursor" id="typed-cursor"></i></p>
         <p class="about">I like understanding how things work <strong>beneath their abstractions</strong>. My projects range from network protocols and databases to biomedical signals and AI-powered tools, and my day job is backend work on enterprise ERP software.</p>
-        <p class="status">● open to opportunities &amp; collaboration</p>
+        <p class="status">\u25cf open to opportunities &amp; collaboration</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/AmirMJ-Z" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
             <svg class="icon github" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z"/></svg>
@@ -367,49 +356,49 @@
 
       <article class="item">
         <h3><a href="sharifnet.html">SharifNet</a></h3>
-        <div class="date">open source · <a href="https://github.com/AmirMJ-Z/SharifNet" target="_blank" rel="noopener noreferrer">github</a> · <a href="https://github.com/AmirMJ-Z/SharifNet/releases" target="_blank" rel="noopener noreferrer">releases</a></div>
+        <div class="date">open source � <a href="https://github.com/AmirMJ-Z/SharifNet" target="_blank" rel="noopener noreferrer">github</a> � <a href="https://github.com/AmirMJ-Z/SharifNet/releases" target="_blank" rel="noopener noreferrer">releases</a></div>
         <p>A network manager for Sharif University's network on Ubuntu, packaged as a proper Linux application. It has a command-line interface and a system-tray icon for connecting, disconnecting and checking status, and it reconnects automatically at a configurable interval, monitored in the background through systemd. Installable from a Debian package or an APT repository.</p>
         <div class="tags"><span>python</span><span>linux</span><span>systemd</span><span>debian-packaging</span><span>pyside</span></div>
       </article>
 
       <article class="item">
         <h3><a href="queramcp.html">QueraMCP</a></h3>
-        <div class="date">open source · <a href="https://github.com/AmirMJ-Z/QueraMCP" target="_blank" rel="noopener noreferrer">github</a></div>
+        <div class="date">open source � <a href="https://github.com/AmirMJ-Z/QueraMCP" target="_blank" rel="noopener noreferrer">github</a></div>
         <p>An MCP server and client that exposes Quera workflows to AI assistants as tools: courses, assignments, problems and submissions. It talks to the site through HTTP sessions and browser automation.</p>
         <div class="tags"><span>python</span><span>mcp</span><span>fastmcp</span><span>browser-automation</span><span>web-scraping</span></div>
       </article>
 
       <article class="item">
         <h3>BitTorrent client</h3>
-        <div class="date">c++ · systems</div>
+        <div class="date">c++ � systems</div>
         <p>A BitTorrent client written in C++, implementing the protocol directly instead of wrapping an existing library: TCP sockets, binary protocol messages, and peers exchanging pieces of a file.</p>
         <div class="tags"><span>cpp</span><span>tcp</span><span>peer-to-peer</span><span>binary-protocols</span></div>
       </article>
 
       <article class="item">
         <h3>FTP client &amp; server</h3>
-        <div class="date">java · networking</div>
+        <div class="date">java � networking</div>
         <p>A file-transfer system over TCP sockets with its own application-layer protocol: commands and responses, error codes, authentication and access control, persistent file metadata, backups. It was deployed on real server hardware and network infrastructure.</p>
         <div class="tags"><span>java</span><span>tcp-sockets</span><span>protocol-design</span><span>client-server</span></div>
       </article>
 
       <article class="item">
         <h3>Redis-like database</h3>
-        <div class="date">rust · databases</div>
+        <div class="date">rust � databases</div>
         <p>An in-memory key-value database written in Rust, built to learn database internals by implementing them instead of only using one.</p>
         <div class="tags"><span>rust</span><span>key-value-store</span><span>database-internals</span></div>
       </article>
 
       <article class="item">
         <h3>EEG-based Alzheimer's detection</h3>
-        <div class="date">python · signal processing · ML</div>
+        <div class="date">python � signal processing � ML</div>
         <p>A pipeline that classifies EEG recordings instead of treating them as tabular data. It removes artifacts and noise, band-pass filters and normalizes the signals, then extracts MFCC and frequency-domain features for a machine-learning classifier.</p>
         <div class="tags"><span>eeg</span><span>dsp</span><span>mfcc</span><span>machine-learning</span></div>
       </article>
 
       <article class="item">
         <h3>Speech emotion recognition</h3>
-        <div class="date">python · audio · ML</div>
+        <div class="date">python � audio � ML</div>
         <p>Recognizes emotion from the acoustic characteristics of speech, not from what is said. It extracts MFCC and spectral features, reduces them with PCA, augments the training data, and classifies emotions with scikit-learn.</p>
         <div class="tags"><span>audio-processing</span><span>mfcc</span><span>pca</span><span>scikit-learn</span></div>
       </article>
@@ -425,8 +414,8 @@
       <div class="section-heading"><h2>Experience</h2></div>
 
       <article class="item">
-        <h3 class="org-title"><a href="https://www.systemgroup.net/" target="_blank" rel="noopener noreferrer" aria-label="System Group website"><img class="org-logo" src="system-group.png" alt="System Group logo" width="30" height="30" loading="lazy" decoding="async"></a><span>System Software Engineer, System Group</span></h3>
-        <div class="date">May 2026 — present</div>
+        <h3 class="org-title"><a href="https://www.systemgroup.net/" target="_blank" rel="noopener noreferrer" aria-label="System Group website"><img class="org-logo" src="system-group.png" alt="System Group logo"></a><span>System Software Engineer, System Group</span></h3>
+        <div class="date">May 2026 \u2014 present</div>
         <p>Developing and extending enterprise ERP products and integrated business applications.</p>
         <ul>
           <li>Develop and extend features and modules in the Rahkaran ERP ecosystem.</li>
@@ -438,8 +427,8 @@
       </article>
 
       <article class="item">
-        <h3 class="org-title"><a href="https://geotajak.ir/" target="_blank" rel="noopener noreferrer" aria-label="Saafaa website"><img class="org-logo wide" src="saafaa.png" alt="Saafaa logo" width="42" height="30" loading="lazy" decoding="async"></a><span>AI/ML Engineer (internship), Saafaa</span></h3>
-        <div class="date">Mar 2026 — Jun 2026</div>
+        <h3 class="org-title"><a href="https://geotajak.ir/" target="_blank" rel="noopener noreferrer" aria-label="Saafaa website"><img class="org-logo wide" src="saafaa.png" alt="Saafaa logo"></a><span>AI/ML Engineer (internship), Saafaa</span></h3>
+        <div class="date">Mar 2026 \u2014 Jun 2026</div>
         <p>Contributed to an automated legal-document question-answering system built on retrieval-augmented generation.</p>
         <ul>
           <li>Worked on document ingestion and parsing workflows using Docling.</li>
@@ -450,13 +439,13 @@
       </article>
 
       <article class="item">
-        <h3 class="org-title"><a href="https://karaj.iau.ir/intelligence/en" target="_blank" rel="noopener noreferrer" aria-label="Institute of Artificial Intelligence and Social Advanced Technologies website"><img class="org-logo" src="institute-ai-social-tech.png" alt="Institute logo" width="30" height="30" loading="lazy" decoding="async"></a><span>Academic Tutor, Institute of Artificial Intelligence and Social Advanced Technologies</span></h3>
-        <div class="date">Jul 2025 — Oct 2025</div>
+        <h3 class="org-title"><a href="https://karaj.iau.ir/intelligence/en" target="_blank" rel="noopener noreferrer" aria-label="Institute of Artificial Intelligence and Social Advanced Technologies website"><img class="org-logo" src="institute-ai-social-tech.png" alt="Institute logo"></a><span>Academic Tutor, Institute of Artificial Intelligence and Social Advanced Technologies</span></h3>
+        <div class="date">Jul 2025 \u2014 Oct 2025</div>
         <p>Tutored C++ Fundamentals, Data Structures, and the Computer Networks Laboratory.</p>
       </article>
 
       <article class="item">
-        <h3 class="org-title"><a href="https://en.sharif.edu/" target="_blank" rel="noopener noreferrer" aria-label="Sharif University of Technology website"><img class="org-logo" src="sharif-university.png" alt="Sharif University of Technology logo" width="30" height="30" loading="lazy" decoding="async"></a><span>Teaching Assistant, Object-Oriented Programming</span></h3>
+        <h3 class="org-title"><a href="https://en.sharif.edu/" target="_blank" rel="noopener noreferrer" aria-label="Sharif University of Technology website"><img class="org-logo" src="sharif-university.png" alt="Sharif University of Technology logo"></a><span>Teaching Assistant, Object-Oriented Programming</span></h3>
         <div class="date">Sharif University of Technology</div>
         <p>Supported course delivery and student learning in object-oriented programming.</p>
       </article>
@@ -473,13 +462,13 @@
 
       <article class="item">
         <h3>Service Composition for Complex Structures Based on Quality-of-Service Parameters Using Prim's and Kruskal's Algorithms</h3>
-        <div class="date org-title"><a href="https://sanad.iau.ir/Journal/ait" target="_blank" rel="noopener noreferrer" aria-label="AITSDE journal website"><img class="journal-logo" src="aitsde.png" alt="AITSDE journal logo" width="30" height="30" loading="lazy" decoding="async"></a><span>AITSDE · Sep 2026</span></div>
+        <div class="date org-title"><a href="https://sanad.iau.ir/Journal/ait" target="_blank" rel="noopener noreferrer" aria-label="AITSDE journal website"><img class="journal-logo" src="aitsde.png" alt="AITSDE journal logo"></a><span>AITSDE � Sep 2026</span></div>
         <p>Studies QoS-aware web service composition using adapted graph algorithms, geographical distance, and feasibility probabilities to improve selection and response-time performance.</p>
       </article>
 
       <article class="item">
         <h3>Economic Optimization of Cryptocurrency Mining Using Hybrid HHO-RL</h3>
-        <div class="date org-title"><a href="https://sanad.iau.ir/Journal/ait" target="_blank" rel="noopener noreferrer" aria-label="AITSDE journal website"><img class="journal-logo" src="aitsde.png" alt="AITSDE journal logo" width="30" height="30" loading="lazy" decoding="async"></a><span>AITSDE · Feb 2026</span></div>
+        <div class="date org-title"><a href="https://sanad.iau.ir/Journal/ait" target="_blank" rel="noopener noreferrer" aria-label="AITSDE journal website"><img class="journal-logo" src="aitsde.png" alt="AITSDE journal logo"></a><span>AITSDE � Feb 2026</span></div>
         <p>Explores reinforcement learning with Harris Hawks Optimization for automated hyperparameter tuning and optimization of mining throughput, resource allocation, and hash-power distribution.</p>
       </article>
     </section>
@@ -492,8 +481,8 @@
       <div class="section-heading"><h2>Education</h2></div>
 
       <article class="item">
-        <h3 class="org-title"><a href="https://en.sharif.edu/" target="_blank" rel="noopener noreferrer" aria-label="Sharif University of Technology website"><img class="org-logo" src="sharif-university.png" alt="Sharif University of Technology logo" width="30" height="30" loading="lazy" decoding="async"></a><span>Sharif University of Technology</span></h3>
-        <div class="date">B.Sc. Electrical Engineering · 2023 — present</div>
+        <h3 class="org-title"><a href="https://en.sharif.edu/" target="_blank" rel="noopener noreferrer" aria-label="Sharif University of Technology website"><img class="org-logo" src="sharif-university.png" alt="Sharif University of Technology logo"></a><span>Sharif University of Technology</span></h3>
+        <div class="date">B.Sc. Electrical Engineering � 2023 \u2014 present</div>
         <p>Coursework includes Machine Learning, Data Structures &amp; Algorithms, Parallel Architectures &amp; Programming, Graph Signal Processing, OOP, Computer Networks, Computer Architecture, Microprocessor Systems, and Logic Design.</p>
       </article>
 
@@ -517,23 +506,21 @@
         <li><span>email</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:mirjalilyamirreza@gmail.com">mirjalilyamirreza@gmail.com</a></li>
         <li><span>github</span><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z"/></svg><a href="https://github.com/AmirMJ-Z" target="_blank" rel="noopener noreferrer">AmirMJ-Z</a></li>
         <li><span>linkedin</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg><a href="https://www.linkedin.com/in/amirreza-mirjalily-9b004a220/" target="_blank" rel="noopener noreferrer">amirreza-mirjalily</a></li>
-        <!-- TODO: replace with the direct link to your résumé -->
-        <li><span>résumé</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4 4V21.5H6z"/><path d="M14 2.5v4h4M9 12h6M9 16h6"/></svg><a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">download</a></li>
+        <!-- TODO: replace with the direct link to your r�sum� -->
+        <li><span>r�sum�</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4 4V21.5H6z"/><path d="M14 2.5v4h4M9 12h6M9 16h6"/></svg><a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">download</a></li>
       </ul>
     </section>
   </main>
 
   <footer class="wrap">
     <span class="footer-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="24" height="24" role="presentation"><rect x="2" y="2" width="60" height="60" rx="12" fill="#282828"/><path d="M15 20 31 32 15 44M36 44h13" fill="none" stroke="#fe8019" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <span>© 2026 Amirreza Mirjalily</span>
-    <a href="#top">back to top ↑</a>
+    <span>� 2026 Amirreza Mirjalily</span>
+    <a href="#top">back to top \u2191</a>
   </footer>
 
   <script>
     (function () {
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var pageVisible = !document.hidden;
       var headerPulse = 0;
 
       function triggerHeaderPulse() {
@@ -541,21 +528,21 @@
         headerPulse = 1;
       }
 
-      document.addEventListener('visibilitychange', function () {
-        pageVisible = !document.hidden;
-      }, { passive: true });
-
-      /* Circular header dot matrix */
+      /* =========================================================================
+       * CIRCULAR HEADER DOT MATRIX \u2014 Radial Dot Ring + Section Transition Wave
+       * ========================================================================= */
       var orbCanvas = document.getElementById('header-orb');
       var orbCtx = orbCanvas ? orbCanvas.getContext('2d') : null;
       var orbPoints = [];
-      var orbSize = 34;
 
       if (orbCanvas && orbCtx) {
-        orbCanvas.width = Math.round(orbSize * dpr);
-        orbCanvas.height = Math.round(orbSize * dpr);
-        orbCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var orbSize = 34;
+        var orbDpr = Math.min(window.devicePixelRatio || 1, 2);
+        orbCanvas.width = Math.round(orbSize * orbDpr);
+        orbCanvas.height = Math.round(orbSize * orbDpr);
+        orbCtx.setTransform(orbDpr, 0, 0, orbDpr, 0, 0);
 
+        var center = orbSize * 0.5;
         var rings = [
           { r: 4.5, count: 1,  baseRadius: 1.55 },
           { r: 9.5, count: 8,  baseRadius: 1.25 },
@@ -564,121 +551,720 @@
 
         rings.forEach(function (ring, ringIdx) {
           for (var i = 0; i < ring.count; i++) {
+            var angle = (i / ring.count) * Math.PI * 2;
             orbPoints.push({
               ringIdx: ringIdx,
               dist: ring.r,
-              angle: (i / ring.count) * Math.PI * 2,
+              angle: angle,
               baseRadius: ring.baseRadius
             });
           }
         });
       }
 
-      /* HiDPI scaling for section dividers + visibility gating */
-      var dividers = Array.prototype.slice.call(document.querySelectorAll('.section-divider canvas')).map(function (canvas) {
-        var cssW = parseInt(canvas.getAttribute('width'), 10) || 620;
-        var cssH = parseInt(canvas.getAttribute('height'), 10) || 22;
-        var ctx = canvas.getContext('2d');
-        canvas.width = Math.round(cssW * dpr);
-        canvas.height = Math.round(cssH * dpr);
-        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        return {
-          canvas: canvas,
-          ctx: ctx,
-          w: cssW,
-          h: cssH,
-          pattern: canvas.getAttribute('data-dots-pattern') || 'divider-soliton',
-          visible: false
-        };
-      });
+      function renderHeaderOrb(t) {
+        if (!orbCtx || !orbCanvas) return;
+        var size = 34;
+        var cx = size * 0.5;
+        var cy = size * 0.5;
+        orbCtx.clearRect(0, 0, size, size);
 
-      var dividerObserver = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          var item = dividers.find(function (d) { return d.canvas === entry.target; });
-          if (item) item.visible = entry.isIntersecting;
-        });
-      }, { rootMargin: '120px 0px' }) : null;
+        var pulse = Math.pow(Math.max(0, Math.min(1, headerPulse)), 0.72);
+        var ringWave = (1 - pulse) * 16;
 
-      dividers.forEach(function (d) {
-        if (dividerObserver) dividerObserver.observe(d.canvas);
-        else d.visible = true;
-      });
-
-      /* Pause hero torus when scrolled out of view */
-      var donutRegion = document.getElementById('donut-region');
-      var donutVisible = true;
-      if (donutRegion && 'IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) {
-          donutVisible = entries[0].isIntersecting;
-        }, { threshold: 0.02 }).observe(donutRegion);
-      }
-
-      function renderOrb(now) {
-        if (!orbCtx) return;
-        var t = now * 0.001;
-        var cx = orbSize * 0.5;
-        var cy = orbSize * 0.5;
-        headerPulse = Math.max(0, headerPulse - 0.025);
-
-        orbCtx.clearRect(0, 0, orbSize, orbSize);
         for (var i = 0; i < orbPoints.length; i++) {
-          var p = orbPoints[i];
-          var rot = p.angle + t * (p.ringIdx % 2 === 0 ? 0.45 : -0.35);
-          var x = cx + Math.cos(rot) * p.dist;
-          var y = cy + Math.sin(rot) * p.dist;
-          var wave = 0.5 + 0.5 * Math.sin(t * 2.2 - p.ringIdx * 1.1 + p.angle);
-          var r = p.baseRadius * (0.75 + 0.35 * wave + headerPulse * 0.25);
+          var pt = orbPoints[i];
+          var rotAngle = pt.angle + t * (pt.ringIdx === 1 ? 0.55 : -0.35);
+          var px = cx + Math.cos(rotAngle) * pt.dist;
+          var py = cy + Math.sin(rotAngle) * pt.dist;
+
+          var sweep = 0.5 + 0.5 * Math.cos(rotAngle - t * 2.4 + pt.ringIdx);
+          var shock = pulse > 0.01 ? Math.exp(-Math.pow((pt.dist - ringWave) / 3.2, 2)) * pulse : 0;
+
+          var radius = pt.baseRadius * (0.78 + 0.25 * sweep + shock * 0.55);
+          var rCol = Math.round(146 + (254 - 146) * Math.min(1, sweep * 0.45 + shock * 0.95));
+          var gCol = Math.round(131 + (128 - 131) * Math.min(1, sweep * 0.45 + shock * 0.75) + shock * 55);
+          var bCol = Math.round(116 + (25 - 116) * Math.min(1, sweep * 0.45 + shock * 0.9));
+          var alpha = Math.min(1, 0.42 + sweep * 0.36 + shock * 0.35);
 
           orbCtx.beginPath();
-          orbCtx.arc(x, y, r, 0, Math.PI * 2);
-          orbCtx.fillStyle = p.ringIdx === 0 ? '#fe8019' : (wave > 0.72 ? '#fabd2f' : '#83a598');
-          orbCtx.globalAlpha = 0.35 + wave * 0.55;
+          orbCtx.arc(px, py, radius, 0, Math.PI * 2);
+          orbCtx.fillStyle = 'rgba(' + rCol + ',' + gCol + ',' + bCol + ',' + alpha.toFixed(3) + ')';
           orbCtx.fill();
         }
-        orbCtx.globalAlpha = 1;
       }
 
-      function renderDividers(now) {
-        var t = now * 0.0014;
-        for (var i = 0; i < dividers.length; i++) {
-          var d = dividers[i];
-          if (!d.visible || !d.ctx) continue;
-          var ctx = d.ctx;
-          var w = d.w;
-          var h = d.h;
-          var cy = h * 0.5;
-          ctx.clearRect(0, 0, w, h);
+      /* =========================================================================
+       * HERO NAME \u2014 Clean Dot-to-Character Sweep
+       * ========================================================================= */
+      var DOT_STAGES = ['�', '\u2219', '\u2022'];
 
-          var step = 12;
-          for (var x = 6; x < w; x += step) {
-            var phase = x * 0.032 - t * (d.pattern === 'divider-harmonic' ? 1.4 : 1.0);
-            var y = cy + Math.sin(phase) * (d.pattern === 'divider-telemetry' ? 2.5 : 4.2);
-            var amp = 0.5 + 0.5 * Math.cos(phase * 0.5);
-            ctx.beginPath();
-            ctx.arc(x, y, 1.1 + amp * 0.85, 0, Math.PI * 2);
-            ctx.fillStyle = amp > 0.78 ? '#fe8019' : '#83a598';
-            ctx.globalAlpha = 0.22 + amp * 0.58;
-            ctx.fill();
+      function initHeroNameSweep(el) {
+        if (!el) return;
+        var lines = [
+          { text: 'Amirreza', accent: false },
+          { text: 'Mirjalily', accent: true }
+        ];
+
+        function buildMarkup(settled) {
+          el.innerHTML = '';
+          var frag = document.createDocumentFragment();
+          var idx = 0;
+
+          lines.forEach(function (lineObj, lineIdx) {
+            if (lineIdx > 0) {
+              frag.appendChild(document.createElement('br'));
+            }
+            var lineSpan = document.createElement('span');
+            lineSpan.style.display = 'inline-block';
+
+            for (var i = 0; i < lineObj.text.length; i++) {
+              var ch = lineObj.text[i];
+              var wrap = document.createElement('span');
+              wrap.style.position = 'relative';
+              wrap.style.display = 'inline-block';
+
+              var dotSpan = document.createElement('span');
+              dotSpan.className = 'name-dot';
+              dotSpan.textContent = DOT_STAGES[idx % DOT_STAGES.length];
+              dotSpan.style.position = 'absolute';
+              dotSpan.style.left = '50%';
+              dotSpan.style.top = '50%';
+              dotSpan.style.transform = 'translate(-50%, -52%)';
+              dotSpan.style.opacity = settled ? '0' : '0.6';
+
+              var charSpan = document.createElement('span');
+              charSpan.className = 'name-char' + (lineObj.accent ? ' accent' : '') + (settled ? ' settled' : '');
+              charSpan.textContent = ch;
+              charSpan.dataset.order = String(idx);
+
+              wrap.appendChild(dotSpan);
+              wrap.appendChild(charSpan);
+              lineSpan.appendChild(wrap);
+              idx++;
+            }
+
+            frag.appendChild(lineSpan);
+          });
+          el.appendChild(frag);
+        }
+
+        function playSweep() {
+          if (reduce) {
+            buildMarkup(true);
+            return;
           }
-          ctx.globalAlpha = 1;
+          buildMarkup(false);
+          var chars = Array.prototype.slice.call(el.querySelectorAll('.name-char'));
+          var dots = Array.prototype.slice.call(el.querySelectorAll('.name-dot'));
+
+          chars.forEach(function (chEl, i) {
+            var delay = 90 + i * 42;
+            setTimeout(function () {
+              if (dots[i]) {
+                dots[i].classList.add('pulse');
+              }
+            }, Math.max(0, delay - 55));
+
+            setTimeout(function () {
+              chEl.classList.add('settled');
+              if (dots[i]) {
+                dots[i].style.opacity = '0';
+              }
+            }, delay);
+          });
+        }
+
+        playSweep();
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', playSweep);
+      }
+
+      /* =========================================================================
+       * SECTION HEADINGS \u2014 Entry Transition & Scramble Decode
+       * ========================================================================= */
+      var MATRIX_GLYPHS = '\u28c0\u28e4\u28f6\u28ff�:+*#%=/\\~^01';
+
+      function prepareDecodeElement(el) {
+        if (el.dataset.decodePrepared) return JSON.parse(el.dataset.decodeTokens);
+        var tokens = [];
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+        var textNodes = [];
+        var n;
+        while ((n = walker.nextNode())) {
+          if (n.nodeValue && n.nodeValue.length > 0) {
+            textNodes.push(n);
+          }
+        }
+        textNodes.forEach(function (node) {
+          var parentAccent = !!(node.parentElement && node.parentElement.classList && node.parentElement.classList.contains('accent'));
+          var raw = node.nodeValue;
+          for (var i = 0; i < raw.length; i++) {
+            tokens.push({
+              char: raw[i],
+              isSpace: /\s/.test(raw[i]),
+              accent: parentAccent
+            });
+          }
+        });
+        el.dataset.decodePrepared = '1';
+        el.dataset.decodeTokens = JSON.stringify(tokens);
+        return tokens;
+      }
+
+      function renderDecodedTokens(el, tokens, progress, tick) {
+        var frag = document.createDocumentFragment();
+        var len = tokens.length;
+
+        for (var i = 0; i < len; i++) {
+          var tok = tokens[i];
+          if (tok.isSpace) {
+            frag.appendChild(document.createTextNode(tok.char));
+            continue;
+          }
+
+          var charStart = (i / Math.max(1, len)) * 0.5;
+          var charSpan = 0.45;
+          var localP = (progress - charStart) / charSpan;
+
+          var span = document.createElement('span');
+          if (localP >= 1) {
+            span.textContent = tok.char;
+            span.className = 'decode-locked' + (tok.accent ? ' accent' : '');
+          } else {
+            var glyphIdx = Math.abs(Math.floor(tick * 1.45 + i * 7 + localP * 19)) % MATRIX_GLYPHS.length;
+            span.textContent = MATRIX_GLYPHS[glyphIdx];
+            span.className = localP > 0.35 ? 'decode-wave' : 'decode-glyph';
+          }
+          frag.appendChild(span);
+        }
+
+        el.innerHTML = '';
+        el.appendChild(frag);
+      }
+
+      function runScrambleDecode(el, durationMs) {
+        var tokens = prepareDecodeElement(el);
+        if (reduce) {
+          renderDecodedTokens(el, tokens, 1, 0);
+          return;
+        }
+
+        triggerHeaderPulse();
+
+        if (el._decodeRaf) {
+          cancelAnimationFrame(el._decodeRaf);
+        }
+
+        el.classList.add('entering');
+        requestAnimationFrame(function () {
+          el.classList.remove('entering');
+        });
+
+        var t0 = performance.now();
+        function frame(tNow) {
+          var elapsed = tNow - t0;
+          var rawP = Math.min(1, elapsed / durationMs);
+          var easedP = 1 - Math.pow(1 - rawP, 2.2);
+          var tick = elapsed * 0.024;
+          renderDecodedTokens(el, tokens, easedP, tick);
+
+          if (rawP < 1) {
+            el._decodeRaf = requestAnimationFrame(frame);
+          } else {
+            el._decodeRaf = null;
+            renderDecodedTokens(el, tokens, 1, 0);
+          }
+        }
+        el._decodeRaf = requestAnimationFrame(frame);
+      }
+
+      var heroEl = document.getElementById('hero-name');
+      var allHeadings = Array.prototype.slice.call(document.querySelectorAll('section h2'));
+
+      initHeroNameSweep(heroEl);
+
+      allHeadings.forEach(function (h2) {
+        prepareDecodeElement(h2);
+        if (reduce) {
+          renderDecodedTokens(h2, JSON.parse(h2.dataset.decodeTokens), 1, 0);
+        }
+      });
+
+      var projectsH2 = document.querySelector('#projects h2');
+      if (projectsH2 && !reduce) {
+        projectsH2.dataset.decodedOnce = '1';
+        setTimeout(function () {
+          runScrambleDecode(projectsH2, 740);
+        }, 120);
+      }
+
+      if (!reduce && 'IntersectionObserver' in window) {
+        var headingObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var h2 = entry.target;
+            if (!h2.dataset.decodedOnce) {
+              h2.dataset.decodedOnce = '1';
+              runScrambleDecode(h2, 720);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: '0px 0px 0px 0px' });
+
+        allHeadings.forEach(function (h2) {
+          headingObserver.observe(h2);
+        });
+      }
+
+      document.querySelectorAll('nav a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var targetId = link.getAttribute('href').slice(1);
+          var sec = document.getElementById(targetId);
+          if (!sec) return;
+          sec.querySelectorAll('h2').forEach(function (h2, i) {
+            h2.dataset.decodedOnce = '1';
+            setTimeout(function () {
+              runScrambleDecode(h2, 720);
+            }, 160 + i * 120);
+          });
+        });
+      });
+
+      allHeadings.forEach(function (h2) {
+        h2.style.cursor = 'pointer';
+        h2.addEventListener('click', function () {
+          runScrambleDecode(h2, 680);
+        });
+      });
+
+      /* =========================================================================
+       * SECTION DIVIDERS \u2014 Edge-Masked Dot Patterns
+       * ========================================================================= */
+      var PALETTE = {
+        inactive: [72, 66, 62],
+        dim:      [118, 106, 95],
+        mid:      [189, 174, 147],
+        bright:   [235, 219, 178],
+        orange:   [254, 128, 25],
+        yellow:   [250, 189, 47]
+      };
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+      function smoothstep(e0, e1, x) {
+        var t = clamp01((x - e0) / (e1 - e0));
+        return t * t * (3 - 2 * t);
+      }
+      function gaussian(d, sigma) {
+        var z = d / sigma;
+        return Math.exp(-0.5 * z * z);
+      }
+      function mixRgb(c1, c2, t) {
+        t = clamp01(t);
+        return 'rgb(' +
+          Math.round(lerp(c1[0], c2[0], t)) + ',' +
+          Math.round(lerp(c1[1], c2[1], t)) + ',' +
+          Math.round(lerp(c1[2], c2[2], t)) + ')';
+      }
+
+      var PATTERNS = {
+        'divider-soliton': {
+          cols: 77, rows: 3, shape: 'circle', dotScale: 0.34, edgeFade: true,
+          eval: function (c, r, cols, rows, t) {
+            var midR = (rows - 1) * 0.5;
+            var u = c / (cols - 1);
+
+            var p1 = ((t * 0.34) % 1.45) - 0.225;
+            var p2 = 1.225 - ((t * 0.34 + 0.18) % 1.45);
+
+            var d1 = u - p1;
+            var w1 = d1 > 0 ? gaussian(d1, 0.028) : gaussian(d1, 0.082);
+
+            var d2 = p2 - u;
+            var w2 = d2 > 0 ? gaussian(d2, 0.028) : gaussian(d2, 0.082);
+
+            var rowTarget1 = midR + Math.sin(u * Math.PI * 2 - t * 2.2) * 0.72;
+            var rowTarget2 = midR - Math.sin(u * Math.PI * 2 - t * 2.2) * 0.72;
+
+            var sig1 = w1 * gaussian(r - rowTarget1, 0.68);
+            var sig2 = w2 * gaussian(r - rowTarget2, 0.68);
+            var overlap = sig1 * sig2 * 3.4;
+            var ambient = 0.14 + 0.10 * Math.sin(u * Math.PI * 6 - t * 2.5) * gaussian(r - midR, 1.1);
+
+            return {
+              energy: clamp01(ambient + sig1 * 0.85 + sig2 * 0.85 + overlap),
+              accent: clamp01(sig1 * 0.95 + sig2 * 0.95 + overlap * 1.4),
+              hot: clamp01(overlap * 1.5 + Math.max(0, sig1 + sig2 - 1.55) * 2.0)
+            };
+          }
+        },
+
+        'divider-harmonic': {
+          cols: 77, rows: 3, shape: 'diamond', dotScale: 0.37, edgeFade: true,
+          eval: function (c, r, cols, rows, t) {
+            var midC = (cols - 1) * 0.5;
+            var midR = (rows - 1) * 0.5;
+            var distFromCenter = Math.abs(c - midC) / midC;
+
+            var phase = distFromCenter * 11.5 - t * 3.1;
+            var carrier = 0.5 + 0.5 * Math.cos(phase);
+            var harmonic = 0.5 + 0.5 * Math.cos(distFromCenter * 22.0 + t * 1.9);
+            var envelope = Math.pow(carrier, 2.2) * (0.65 + 0.35 * harmonic);
+
+            var rowWeight = gaussian(r - midR, 0.88 - 0.25 * envelope);
+            var val = envelope * rowWeight;
+            var core = gaussian(c - midC, 1.8) * gaussian(r - midR, 0.75) * (0.7 + 0.3 * Math.sin(t * 3.5));
+
+            return {
+              energy: clamp01(0.12 + val * 0.88 + core * 0.6),
+              accent: clamp01(smoothstep(0.45, 0.92, val) + core * 0.85),
+              hot: clamp01(smoothstep(0.82, 1.0, val) + core * 0.5)
+            };
+          }
+        },
+
+        'divider-telemetry': {
+          cols: 77, rows: 3, shape: 'circle', dotScale: 0.34, edgeFade: true,
+          eval: function (c, r, cols, rows, t) {
+            var u = c / (cols - 1);
+            var lanes = [
+              { dir: 1,  speed: 0.42, offset: 0.0,  sigmaTail: 0.09 },
+              { dir: 1,  speed: 0.68, offset: 0.45, sigmaTail: 0.06 },
+              { dir: -1, speed: 0.42, offset: 0.22, sigmaTail: 0.09 }
+            ];
+            var lane = lanes[r];
+            var head = lane.dir > 0
+              ? ((t * lane.speed + lane.offset) % 1.4) - 0.2
+              : 1.2 - ((t * lane.speed + lane.offset) % 1.4);
+
+            var delta = (u - head) * lane.dir;
+            var tail = delta > 0 ? gaussian(delta, 0.022) : gaussian(delta, lane.sigmaTail);
+
+            return {
+              energy: clamp01(0.11 + tail * 0.9),
+              accent: clamp01(tail * (r === 1 ? 1.15 : 0.85)),
+              hot: clamp01(gaussian(delta, 0.018) * (r === 1 ? 1.0 : 0.55))
+            };
+          }
+        }
+      };
+
+      function drawShape(ctx, shape, cx, cy, radius) {
+        ctx.beginPath();
+        if (shape === 'square') {
+          var s = radius * 1.72;
+          ctx.rect(cx - s / 2, cy - s / 2, s, s);
+        } else if (shape === 'diamond') {
+          var d = radius * 1.28;
+          ctx.moveTo(cx, cy - d);
+          ctx.lineTo(cx + d, cy);
+          ctx.lineTo(cx, cy + d);
+          ctx.lineTo(cx - d, cy);
+          ctx.closePath();
+        } else {
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        }
+        ctx.fill();
+      }
+
+      var canvases = Array.prototype.slice.call(document.querySelectorAll('canvas[data-dots-pattern]'));
+      var instances = [];
+
+      canvases.forEach(function (canvas) {
+        var name = canvas.getAttribute('data-dots-pattern');
+        var spec = PATTERNS[name];
+        if (!spec) return;
+
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var logicalW = parseInt(canvas.getAttribute('width'), 10) || canvas.clientWidth || 620;
+        var logicalH = parseInt(canvas.getAttribute('height'), 10) || canvas.clientHeight || 22;
+
+        canvas.width = Math.round(logicalW * dpr);
+        canvas.height = Math.round(logicalH * dpr);
+
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        instances.push({
+          canvas: canvas,
+          ctx: ctx,
+          spec: spec,
+          w: logicalW,
+          h: logicalH,
+          visible: true,
+          offset: instances.length * 1.7
+        });
+      });
+
+      function renderDotInstance(inst, timeSec) {
+        var ctx = inst.ctx;
+        var spec = inst.spec;
+        var cols = spec.cols;
+        var rows = spec.rows;
+        var cellW = inst.w / cols;
+        var cellH = inst.h / rows;
+        var baseR = Math.min(cellW, cellH) * (spec.dotScale || 0.35);
+
+        ctx.clearRect(0, 0, inst.w, inst.h);
+
+        for (var r = 0; r < rows; r++) {
+          var cy = (r + 0.5) * cellH;
+          for (var c = 0; c < cols; c++) {
+            var cx = (c + 0.5) * cellW;
+            var state = spec.eval(c, r, cols, rows, timeSec + inst.offset);
+
+            var edgeAtten = 1;
+            if (spec.edgeFade && cols > 8) {
+              var edgeDist = Math.min(c, cols - 1 - c) / (cols * 0.24);
+              edgeAtten = smoothstep(0, 1, edgeDist);
+            }
+
+            var energy = clamp01((state.energy || 0) * (0.3 + 0.7 * edgeAtten));
+            var accent = clamp01((state.accent || 0) * edgeAtten);
+            var hot    = clamp01((state.hot || 0) * edgeAtten);
+
+            var baseCol;
+            if (energy < 0.38) {
+              baseCol = mixRgb(PALETTE.inactive, PALETTE.dim, energy / 0.38);
+            } else if (energy < 0.75) {
+              baseCol = mixRgb(PALETTE.dim, PALETTE.mid, (energy - 0.38) / 0.37);
+            } else {
+              baseCol = mixRgb(PALETTE.mid, PALETTE.bright, (energy - 0.75) / 0.25);
+            }
+
+            if (accent > 0.01) {
+              var bArr = baseCol.match(/\d+/g).map(Number);
+              var aCol = hot > 0.01
+                ? [
+                    lerp(PALETTE.orange[0], PALETTE.yellow[0], hot),
+                    lerp(PALETTE.orange[1], PALETTE.yellow[1], hot),
+                    lerp(PALETTE.orange[2], PALETTE.yellow[2], hot)
+                  ]
+                : PALETTE.orange;
+              ctx.fillStyle = mixRgb(bArr, aCol, accent);
+            } else {
+              ctx.fillStyle = baseCol;
+            }
+
+            var radius = baseR * (0.72 + 0.36 * Math.max(energy, accent));
+            drawShape(ctx, spec.shape, cx, cy, radius);
+          }
         }
       }
 
-      function tick(now) {
-        if (pageVisible && !reduce) {
-          renderOrb(now);
-          renderDividers(now);
-          if (donutVisible) triggerHeaderPulse();
-        }
-        requestAnimationFrame(tick);
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            for (var i = 0; i < instances.length; i++) {
+              if (instances[i].canvas === entry.target) {
+                instances[i].visible = entry.isIntersecting;
+              }
+            }
+          });
+        }, { rootMargin: '100px' });
+
+        instances.forEach(function (inst) { io.observe(inst.canvas); });
       }
+
+      instances.forEach(function (inst) { renderDotInstance(inst, 1.8); });
+      renderHeaderOrb(1.8);
 
       if (!reduce) {
-        requestAnimationFrame(tick);
-      } else {
-        renderOrb(0);
-        renderDividers(0);
+        var startTime = performance.now();
+        var lastFrameTime = startTime;
+        function animateDots(now) {
+          var dt = Math.min(0.05, (now - lastFrameTime) * 0.001);
+          lastFrameTime = now;
+          if (!document.hidden) {
+            if (headerPulse > 0) {
+              headerPulse = Math.max(0, headerPulse - dt * 1.15);
+            }
+            var t = (now - startTime) * 0.001;
+            renderHeaderOrb(t);
+            for (var i = 0; i < instances.length; i++) {
+              if (instances[i].visible) {
+                renderDotInstance(instances[i], t);
+              }
+            }
+          }
+          requestAnimationFrame(animateDots);
+        }
+        requestAnimationFrame(animateDots);
       }
+
+      /* ---------- rotating ASCII torus with smooth cursor steering ---------- */
+      var donutRegion = document.getElementById('donut-region');
+      var canvas = document.getElementById('neural-sphere');
+      var ctx = canvas.getContext('2d');
+      var reduced = reduce;
+      var angleA = 0, angleB = 0;
+      var hoverActive = false;
+      var pointerNormX = 0, pointerNormY = 0;
+      var steerVelA = 0, steerVelB = 0;
+      var width = 0, height = 0, dpr = 1;
+      var cellW = 8, cellH = 12;
+      var cols = 0, rows = 0;
+
+      function updatePointerNorm(e) {
+        var rect = donutRegion.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        pointerNormX = Math.max(-1.25, Math.min(1.25, nx));
+        pointerNormY = Math.max(-1.25, Math.min(1.25, ny));
+      }
+
+      if (donutRegion && !reduced) {
+        donutRegion.addEventListener('pointerenter', function (e) {
+          hoverActive = true;
+          updatePointerNorm(e);
+        });
+        donutRegion.addEventListener('pointermove', function (e) {
+          hoverActive = true;
+          updatePointerNorm(e);
+        });
+        donutRegion.addEventListener('pointerleave', function () {
+          hoverActive = false;
+        });
+      }
+
+      function resizeDonut() {
+        var rect = canvas.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Math.max(24, Math.floor(width / cellW));
+        rows = Math.max(14, Math.floor(height / cellH));
+      }
+
+      function drawDonut() {
+        if (!width || !height) resizeDonut();
+
+        var output = new Array(cols * rows).fill(' ');
+        var zbuffer = new Array(cols * rows).fill(0);
+        var lightbuffer = new Array(cols * rows).fill(0);
+        var cosA = Math.cos(angleA), sinA = Math.sin(angleA);
+        var cosB = Math.cos(angleB), sinB = Math.sin(angleB);
+        var chars = '.,-~:;=!*#$@';
+
+        var R1 = 1, R2 = 2, K2 = 5;
+        var K1px = Math.min(width, height) * 0.39;
+        var K1x = K1px / cellW;
+        var K1y = K1px / cellH;
+
+        for (var theta = 0; theta < Math.PI * 2; theta += 0.07) {
+          var ct = Math.cos(theta), st = Math.sin(theta);
+          for (var phi = 0; phi < Math.PI * 2; phi += 0.025) {
+            var cp = Math.cos(phi), sp = Math.sin(phi);
+            var circleX = R2 + R1 * ct;
+            var circleY = R1 * st;
+
+            var x = circleX * (cosB * cp + sinA * sinB * sp) - circleY * cosA * sinB;
+            var y = circleX * (sinB * cp - sinA * cosB * sp) + circleY * cosA * cosB;
+            var z = K2 + cosA * circleX * sp + circleY * sinA;
+            var invZ = 1 / z;
+
+            var xp = Math.floor(cols / 2 + K1x * invZ * x);
+            var yp = Math.floor(rows / 2 - K1y * invZ * y);
+            if (xp < 0 || xp >= cols || yp < 0 || yp >= rows) continue;
+
+            var luminance = cp * ct * sinB - cosA * ct * sp - sinA * st + cosB * (cosA * st - ct * sinA * sp);
+            if (luminance <= 0) continue;
+
+            var index = xp + yp * cols;
+            if (invZ > zbuffer[index]) {
+              zbuffer[index] = invZ;
+              var shade = Math.floor(luminance * 8);
+              output[index] = chars[Math.max(0, Math.min(chars.length - 1, shade))];
+              lightbuffer[index] = luminance;
+            }
+          }
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.font = cellH + 'px "Fira Code", ui-monospace, monospace';
+        ctx.textBaseline = 'top';
+        ctx.textAlign = 'left';
+
+        for (var row = 0; row < rows; row++) {
+          var line = output.slice(row * cols, (row + 1) * cols).join('');
+          ctx.fillStyle = '#bdae93';
+          ctx.fillText(line, 0, row * cellH);
+        }
+        ctx.fillStyle = '#fe8019';
+        for (var pixel = 0; pixel < output.length; pixel++) {
+          if (lightbuffer[pixel] > 0.78 && output[pixel] !== ' ') {
+            var px = (pixel % cols) * cellW;
+            var py = Math.floor(pixel / cols) * cellH;
+            ctx.fillText(output[pixel], px, py);
+          }
+        }
+      }
+
+      function animateDonut() {
+        if (!document.hidden) {
+          if (hoverActive) {
+            var desiredVelA = pointerNormY * 0.055;
+            var desiredVelB = pointerNormX * 0.065;
+            steerVelA += (desiredVelA - steerVelA) * 0.14;
+            steerVelB += (desiredVelB - steerVelB) * 0.14;
+            angleA += steerVelA;
+            angleB += steerVelB;
+          } else {
+            steerVelA *= 0.88;
+            steerVelB *= 0.88;
+            angleA += 0.030 + steerVelA;
+            angleB += 0.0155 + steerVelB;
+          }
+          drawDonut();
+        }
+        if (!reduced) requestAnimationFrame(animateDonut);
+      }
+
+      resizeDonut();
+      window.addEventListener('resize', resizeDonut);
+      if (reduced) drawDonut();
+      else requestAnimationFrame(animateDonut);
+
+      /* ---------- typing loop ---------- */
+      if (reduce) return;
+      var phrases = [
+        'git push origin main',
+        'cargo run --release',
+        'python -m pytest',
+        'systemctl status sharifnet',
+        'redis-cli info memory'
+      ];
+      var typedEl = document.getElementById('typed');
+      var phraseIdx = 0, charIdx = phrases[0].length, deleting = true;
+
+      function tickTyped() {
+        var current = phrases[phraseIdx];
+        if (deleting) {
+          charIdx--;
+          typedEl.textContent = current.slice(0, charIdx);
+          if (charIdx <= 0) {
+            deleting = false;
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            setTimeout(tickTyped, 380);
+            return;
+          }
+          setTimeout(tickTyped, 32);
+        } else {
+          charIdx++;
+          typedEl.textContent = current.slice(0, charIdx);
+          if (charIdx >= current.length) {
+            deleting = true;
+            setTimeout(tickTyped, 2100);
+            return;
+          }
+          setTimeout(tickTyped, 58);
+        }
+      }
+      setTimeout(tickTyped, 2200);
     })();
   </script>
 </body>
